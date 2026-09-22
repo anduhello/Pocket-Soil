@@ -21,8 +21,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "小土壤 · Little Soil",
-  applicationName: "Little Soil",
+  title: "小土壤 · Pocket Soil",
+  applicationName: "Pocket Soil",
   description: "把收藏养成灵感的私人素材库 / A private inspiration library.",
   icons: {
     icon: "/seedbed/little-soil-mark.png",
