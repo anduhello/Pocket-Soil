@@ -1,8 +1,8 @@
-# 素材苗床 Seedbed
+# 小土壤 Pocket Soil
 
-> 让收藏不只是被保存，而是能够被整理、找到并再次使用。
+> Pocket Soil：把散落各处的收藏，变成能被整理、重新发现并真正用起来的私人灵感土壤。
 
-素材苗床是一个面向设计者与创作者的跨来源私人收藏整理平台。它把散落在视频平台、代码社区和浏览器中的收藏集中到一个地方，通过批量导入、AI 标签、主题整理和搜索，帮助用户重新发现已经收藏过的内容。
+小土壤（Pocket Soil）是一个面向设计者与创作者的跨来源私人收藏整理平台。它把散落在视频平台、代码社区和浏览器中的收藏集中到一个地方，通过批量导入、AI 标签、主题整理和搜索，帮助用户重新发现已经收藏过的内容。
 
 本项目目前处于早期开发阶段，基于开源项目 [Karakeep](https://github.com/karakeep-app/karakeep) 进行二次开发。
 
@@ -46,7 +46,7 @@
 
 ### 界面
 
-- “素材苗床”中文品牌界面。
+- “小土壤 / Pocket Soil”品牌界面。
 - 中文与英文界面切换。
 - 适合桌面端收藏整理的精简卡片布局。
 - 无封面模式，重点突出标题、简介、标签和来源。
@@ -100,7 +100,7 @@
 
 ## 开源来源与许可证
 
-素材苗床基于 [Karakeep](https://github.com/karakeep-app/karakeep) 修改开发。Karakeep 由 [Localhost Labs Ltd](https://localhostlabs.co.uk/) 所有，并采用 [GNU Affero General Public License v3.0](./LICENSE) 许可证。
+小土壤（Pocket Soil）基于 [Karakeep](https://github.com/karakeep-app/karakeep) 修改开发。Karakeep 由 [Localhost Labs Ltd](https://localhostlabs.co.uk/) 所有，并采用 [GNU Affero General Public License v3.0](./LICENSE) 许可证。
 
 本仓库继续遵循 AGPL-3.0。若将修改后的版本通过网络向用户提供服务，需要按照许可证要求向这些用户提供对应源代码。第三方组件仍分别遵循其各自许可证。
 

@@ -31,6 +31,7 @@ import {
   THEME_LABELS,
 } from "@/lib/settings-display";
 import useAppSettings from "@/lib/settings";
+import { languageLabels, useAppLanguage } from "@/lib/i18n";
 import { useMutation, useQuery } from "@tanstack/react-query";
 
 import { useTRPC } from "@karakeep/shared-react/trpc";
@@ -40,6 +41,7 @@ export default function Settings() {
   const api = useTRPC();
   const { logout } = useSession();
   const { settings, isLoading } = useAppSettings();
+  const { t } = useAppLanguage();
   const offlineLibrary = useOfflineLibrary(getOfflineLibraryScope(settings));
   const { data, error } = useQuery(api.users.whoami.queryOptions());
   const {
@@ -111,16 +113,22 @@ export default function Settings() {
         email={data?.email}
       />
 
-      <SettingsGroup header="Preferences">
+      <SettingsGroup header={t("preferences")}>
         <SettingsNavigationRow
-          label="Theme"
+          label={t("interfaceLanguage")}
+          onPress={() => router.push("/dashboard/settings/language")}
+          value={languageLabels[settings.interfaceLanguage ?? "zh"]}
+        />
+        <SettingsSeparator />
+        <SettingsNavigationRow
+          label={t("theme")}
           onPress={() => router.push("/dashboard/settings/theme")}
           value={THEME_LABELS[settings.theme]}
         />
         <SettingsSeparator />
         <SettingsNavigationRow
           isLoading={isLoading}
-          label="Open bookmarks in"
+          label={t("openBookmarksIn")}
           onPress={() =>
             router.push("/dashboard/settings/bookmark-default-view")
           }
@@ -128,60 +136,60 @@ export default function Settings() {
         />
         <SettingsSeparator />
         <SettingsNavigationRow
-          label="Reader View"
+          label={t("readerView")}
           onPress={() => router.push("/dashboard/settings/reading")}
         />
         <SettingsSeparator />
         <SettingsNavigationRow
           isLoading={isLoading}
-          label="Uploads"
+          label={t("uploads")}
           onPress={() => router.push("/dashboard/settings/uploads")}
           value={getUploadQualityLabel(settings.imageQuality)}
         />
       </SettingsGroup>
 
-      <SettingsGroup header="Data">
+      <SettingsGroup header={t("data")}>
         <SettingsNavigationRow
-          label="Downloads"
+          label={t("downloads")}
           onPress={() => router.push("/dashboard/settings/offline")}
           value={String(offlineLibrary.length)}
         />
         <SettingsSeparator />
         <SettingsNavigationRow
-          label="Statistics"
+          label={t("statistics")}
           onPress={() => router.push("/dashboard/settings/usage")}
         />
       </SettingsGroup>
 
-      <SettingsGroup header="Account">
-        <SettingsActionRow label="Log Out" onPress={logout} />
+      <SettingsGroup header={t("account")}>
+        <SettingsActionRow label={t("logOut")} onPress={logout} />
         <SettingsSeparator />
         <SettingsActionRow
           disabled={isDeleting}
           isLoading={isDeleting}
-          label="Delete Account"
+          label={t("deleteAccount")}
           onPress={handleDeleteAccount}
         />
       </SettingsGroup>
 
-      <SettingsGroup header="About">
+      <SettingsGroup header={t("about")}>
         <SettingsValueRow
-          label="Server"
-          value={isLoading ? "Loading..." : settings.address}
+          label={t("server")}
+          value={isLoading ? t("loading") : settings.address}
         />
         <SettingsSeparator />
         <SettingsValueRow
-          label="App Version"
+          label={t("appVersion")}
           value={Constants.expoConfig?.version ?? "Unknown"}
         />
         <SettingsSeparator />
         <SettingsValueRow
-          label="Server Version"
+          label={t("serverVersion")}
           value={
             isServerVersionLoading
-              ? "Loading..."
+              ? t("loading")
               : serverVersionError
-                ? "Unavailable"
+                ? t("unavailable")
                 : (serverVersion ?? "Unknown")
           }
         />

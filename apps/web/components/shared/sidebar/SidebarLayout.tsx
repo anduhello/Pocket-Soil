@@ -2,7 +2,6 @@ import { Suspense } from "react";
 import ErrorFallback from "@/components/dashboard/ErrorFallback";
 import Header from "@/components/dashboard/header/Header";
 import DemoModeBanner from "@/components/DemoModeBanner";
-import { Separator } from "@/components/ui/separator";
 import LoadingSpinner from "@/components/ui/spinner";
 import ValidAccountCheck from "@/components/utils/ValidAccountCheck";
 import { ErrorBoundary } from "react-error-boundary";
@@ -26,11 +25,10 @@ export default function SidebarLayout({
       <div className="flex min-h-[calc(100vh-64px)] w-full flex-col sm:h-[calc(100dvh-64px)] sm:flex-row sm:overflow-hidden">
         <ValidAccountCheck />
         <div className="hidden flex-none sm:flex">{sidebar}</div>
-        <main className="min-w-0 flex-1 bg-background sm:min-h-0 sm:overflow-y-auto">
+        <main className="min-w-0 flex-1 bg-background pb-20 sm:min-h-0 sm:overflow-y-auto sm:pb-0">
           {serverConfig.demoMode && <DemoModeBanner />}
-          <div className="block w-full sm:hidden">
+          <div className="hidden w-full sm:hidden">
             {mobileSidebar}
-            <Separator />
           </div>
           {modal}
           <div className="min-h-30 mx-auto w-full max-w-[1440px] p-4 lg:p-8">
@@ -38,6 +36,7 @@ export default function SidebarLayout({
               <Suspense fallback={<LoadingSpinner />}>{children}</Suspense>
             </ErrorBoundary>
           </div>
+          <div className="sm:hidden">{mobileSidebar}</div>
         </main>
       </div>
     </div>

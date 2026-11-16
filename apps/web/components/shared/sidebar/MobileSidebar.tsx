@@ -12,12 +12,13 @@ export default async function MobileSidebar({
   // oxlint-disable-next-line rules-of-hooks
   const { t } = await useTranslation();
   return (
-    <aside className="w-full overflow-x-auto">
-      <ul className="flex justify-between space-x-2 border-b-black px-5 py-2 pt-5">
+    <aside className="fixed inset-x-0 bottom-0 z-50 border-t border-border/80 bg-background/95 px-2 pb-[max(0.45rem,env(safe-area-inset-bottom))] pt-1.5 shadow-[0_-8px_20px_-16px_rgba(44,58,36,0.45)] backdrop-blur-md sm:hidden">
+      <ul className="mx-auto flex w-full max-w-md items-center justify-around gap-1">
         {items(t).map((item) => (
           <MobileSidebarItem
             key={item.name}
             logo={item.icon}
+            name={item.name}
             path={item.path}
           />
         ))}
