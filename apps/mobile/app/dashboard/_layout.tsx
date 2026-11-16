@@ -6,6 +6,7 @@ import { Stack } from "expo-router/stack";
 import BookmarkListHeader from "@/components/bookmarks/BookmarkListHeader";
 import { getFormSheetSurfaceOptions } from "@/lib/form-sheet-options";
 import { isIOS26 } from "@/lib/ios";
+import { useAppLanguage } from "@/lib/i18n";
 import { useIsLoggedIn } from "@/lib/session";
 import { useColorScheme } from "@/lib/useColorScheme";
 import { focusManager } from "@tanstack/react-query";
@@ -19,6 +20,7 @@ function onAppStateChange(status: AppStateStatus) {
 export default function Dashboard() {
   const router = useRouter();
   const { colors } = useColorScheme();
+  const { t } = useAppLanguage();
   const formSheetSurfaceOptions = getFormSheetSurfaceOptions(colors.background);
   const settingsScreenOptions = {
     headerLargeTitle: false,
@@ -60,7 +62,7 @@ export default function Dashboard() {
     >
       <Stack.Screen
         name="(tabs)"
-        options={{ headerShown: false, title: "Home" }}
+        options={{ headerShown: false, title: t("home") }}
       />
       <Stack.Screen
         name="favourites"
@@ -236,13 +238,22 @@ export default function Dashboard() {
         options={{
           ...formSheetSurfaceOptions,
           ...settingsScreenOptions,
-          headerTitle: "Settings",
+          headerTitle: t("settings"),
           headerTransparent: false,
           presentation: Platform.select({
             ios: "formSheet" as const,
             default: "modal" as const,
           }),
-          title: "Settings",
+          title: t("settings"),
+        }}
+      />
+      <Stack.Screen
+        name="settings/language"
+        options={{
+          ...settingsScreenOptions,
+          title: t("interfaceLanguage"),
+          headerTitle: t("interfaceLanguage"),
+          headerBackTitle: t("back"),
         }}
       />
       <Stack.Screen

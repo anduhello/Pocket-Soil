@@ -97,14 +97,19 @@ export default function AllTagsView() {
   const hasActiveSearch = searchQuery.length > 0;
   const [draggingEnabled, setDraggingEnabled] = React.useState(false);
 
-  const [selectedTag, setSelectedTag] = React.useState<ZTagBasic | null>(null);
+  const [selectedTag, setSelectedTag] = React.useState<
+    Pick<ZTagBasic, "id" | "name"> | null
+  >(null);
   const isDialogOpen = !!selectedTag;
 
   const { setVisibleTagIds, isBulkEditEnabled } = useBulkTagActionsStore();
 
-  const handleOpenDialog = React.useCallback((tag: ZTagBasic) => {
-    setSelectedTag(tag);
-  }, []);
+  const handleOpenDialog = React.useCallback(
+    (tag: Pick<ZTagBasic, "id" | "name">) => {
+      setSelectedTag(tag);
+    },
+    [],
+  );
 
   function toggleDraggingEnabled(): void {
     setDraggingEnabled(!draggingEnabled);

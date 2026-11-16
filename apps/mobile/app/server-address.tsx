@@ -15,7 +15,7 @@ export default function ServerAddress() {
   const iconColor = colorScheme === "dark" ? "#d1d5db" : "#374151";
   const { settings, setSettings } = useAppSettings();
   const [address, setAddress] = useState(
-    settings.address ?? "https://cloud.karakeep.app",
+    settings.address ?? "http://10.0.2.2:3000",
   );
   const [error, setError] = useState<string | undefined>();
 
@@ -113,14 +113,14 @@ export default function ServerAddress() {
       {/* Server Address Section */}
       <View className="w-full">
         <Text className="mb-2 px-1 text-sm font-medium text-muted-foreground">
-          Server URL
+          服务地址
         </Text>
         <View className="w-full gap-3 rounded-lg bg-card px-4 py-4">
           <Text className="text-sm text-muted-foreground">
-            Enter the URL of your Karakeep server
+            输入小土壤服务地址。雷电模拟器本地测试请使用 http://10.0.2.2:3000
           </Text>
           <Input
-            placeholder="https://cloud.karakeep.app"
+            placeholder="http://10.0.2.2:3000"
             value={address}
             onChangeText={(text) => {
               setAddress(text);

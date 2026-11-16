@@ -74,7 +74,7 @@ export default function RulesSettingsPage() {
           </div>
         </div>
         <div className="mt-4 grid gap-3 md:grid-cols-3">
-          {[
+          {([
             {
               icon: Sparkles,
               title: "guide_trigger_title",
@@ -90,7 +90,7 @@ export default function RulesSettingsPage() {
               title: "guide_action_title",
               body: "guide_action_body",
             },
-          ].map((item, index) => (
+          ] as const).map((item, index) => (
             <div
               key={item.title}
               className="rounded-xl border bg-background/80 p-4 transition-transform duration-200 hover:-rotate-1 hover:shadow-sm"

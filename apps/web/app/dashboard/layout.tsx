@@ -10,14 +10,7 @@ import { api } from "@/server/api/client";
 import { getServerAuthSession } from "@/server/auth";
 import { TRPCError } from "@trpc/server";
 import { TFunction } from "i18next";
-import {
-  Archive,
-  ClipboardList,
-  Highlighter,
-  Home,
-  Search,
-  Tag,
-} from "lucide-react";
+import { Archive, Highlighter, Home, Search, Tag } from "lucide-react";
 
 import { PluginManager, PluginType } from "@karakeep/shared/plugins";
 import { tryCatch } from "@karakeep/shared/tryCatch";
@@ -88,14 +81,10 @@ export default async function Dashboard({
       },
     ].flat();
 
-  const mobileSidebar = (t: TFunction) => [
-    ...items(t),
-    {
-      name: t("lists.all_lists"),
-      icon: <ClipboardList size={18} />,
-      path: "/dashboard/lists",
-    },
-  ];
+  // Keep the primary mobile navigation to five destinations so labels remain
+  // legible and reachable with one hand. Lists remain available from desktop
+  // navigation while the P0 mobile capture flow is validated.
+  const mobileSidebar = (t: TFunction) => items(t);
 
   return (
     <UserSettingsContextProvider userSettings={userSettings.data}>

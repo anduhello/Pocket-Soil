@@ -496,7 +496,7 @@ export default function FeedSettings() {
         </div>
 
         <div className="grid gap-3 md:grid-cols-3">
-          {[
+          {([
             { icon: Search, title: "step_find_title", body: "step_find_body" },
             { icon: Plus, title: "step_add_title", body: "step_add_body" },
             {
@@ -504,7 +504,7 @@ export default function FeedSettings() {
               title: "step_collect_title",
               body: "step_collect_body",
             },
-          ].map((step, index) => (
+          ] as const).map((step, index) => (
             <div
               key={step.title}
               className="rounded-xl border bg-background/80 p-4 transition-transform duration-200 hover:-rotate-1 hover:shadow-sm"

@@ -73,7 +73,7 @@ function LinkImage({
     <Image
       unoptimized={unoptimized}
       className={
-        isTextOnlyImportedSource(bookmarkLink.content.url)
+        isTextOnlyImportedSource(bookmark.content.url)
           ? cn("border-primary/20 bg-[#f2f5e9] shadow-sm", className)
           : className
       }

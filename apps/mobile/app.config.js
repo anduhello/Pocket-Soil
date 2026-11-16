@@ -4,21 +4,24 @@ export default {
   expo: {
     ...(IS_DEV
       ? {
-          name: "Karakeep (Dev)",
-          scheme: "karakeep-dev",
+          name: "小土壤（测试版）",
+          scheme: "pocketsoil-dev",
         }
       : {
-          name: "Karakeep",
-          scheme: "karakeep",
+          name: "小土壤",
+          scheme: "pocketsoil",
         }),
-    slug: "hoarder",
-    version: "1.11.2",
+    slug: "pocket-soil",
+    version: "0.1.0",
     orientation: "portrait",
     icon: "./assets/icon.png",
     userInterfaceStyle: "automatic",
     assetBundlePatterns: ["**/*"],
     experiments: {
       reactCompiler: true,
+    },
+    autolinking: {
+      exclude: ["@sentry/react-native"],
     },
     ios: {
       supportsTablet: true,
@@ -27,8 +30,8 @@ export default {
         tinted: "./assets/icon-tinted.png",
       },
       bundleIdentifier: IS_DEV
-        ? "app.hoarder.hoardermobile.dev"
-        : "app.hoarder.hoardermobile",
+        ? "com.pocketsoil.app.dev"
+        : "com.pocketsoil.app",
       splash: {
         image: "./assets/splash.png",
         resizeMode: "contain",
@@ -66,9 +69,9 @@ export default {
         },
       },
       package: IS_DEV
-        ? "app.hoarder.hoardermobile.dev"
-        : "app.hoarder.hoardermobile",
-      versionCode: 48,
+        ? "com.pocketsoil.app.dev"
+        : "com.pocketsoil.app",
+      versionCode: 1,
     },
     plugins: [
       "./plugins/trust-local-certs.js",
@@ -110,21 +113,10 @@ export default {
       ],
       "expo-sharing",
       "expo-web-browser",
-      [
-        "@sentry/react-native/expo",
-        {
-          url: "https://sentry.io/",
-          project: "react-native",
-          organization: "localhost-labs-ltd",
-        },
-      ],
     ],
     extra: {
       router: {
         origin: false,
-      },
-      eas: {
-        projectId: "d6d14643-ad43-4cd3-902a-92c5944d5e45",
       },
     },
   },

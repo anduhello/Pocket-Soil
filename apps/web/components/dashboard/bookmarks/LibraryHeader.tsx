@@ -22,20 +22,20 @@ export default function LibraryHeader() {
   const [open, setOpen] = useState(false);
   useHotkeys("mod+e", () => setOpen(true), { preventDefault: true });
   return (
-    <div className="mb-6 flex flex-col gap-6">
+    <div className="mb-6 flex flex-col gap-5 sm:gap-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-semibold tracking-tight">
+          <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
             {t("seedbed.library")}
           </h1>
           <p className="mt-2 text-muted-foreground">{t("seedbed.subtitle")}</p>
         </div>
-        <div className="flex flex-wrap gap-3">
-          <Button onClick={() => setOpen(true)}>
+        <div className="flex w-full gap-2 sm:w-auto sm:flex-wrap sm:gap-3">
+          <Button className="flex-1 sm:flex-none" onClick={() => setOpen(true)}>
             <Plus data-icon="inline-start" />
             {t("seedbed.add")}
           </Button>
-          <Button variant="outline" asChild>
+          <Button className="flex-1 sm:flex-none" variant="outline" asChild>
             <Link href="/settings/import">
               <Upload data-icon="inline-start" />
               {t("seedbed.batch")}

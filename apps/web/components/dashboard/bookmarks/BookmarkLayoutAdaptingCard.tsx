@@ -426,10 +426,10 @@ function GridView({
         "group relative flex flex-col overflow-hidden rounded-lg",
         className,
         !img
-          ? "min-h-64"
+          ? "min-h-56 sm:min-h-64"
           : fitHeight && layout != "grid"
             ? "max-h-[430px]"
-            : "h-[430px]",
+            : "min-h-[21rem] sm:h-[430px]",
       )}
       data-bookmark-index={bookmarkIndex}
     >

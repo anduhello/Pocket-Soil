@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/Button";
 import { GroupedSection, RowSeparator } from "@/components/ui/GroupedList";
 import { Text } from "@/components/ui/Text";
 import useAppSettings from "@/lib/settings";
+import { useAppLanguage } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { useMutation } from "@tanstack/react-query";
 
@@ -20,9 +21,9 @@ enum LoginType {
   ApiKey,
 }
 
-const DEFAULT_SERVER_ADDRESS = "https://cloud.karakeep.app";
+const DEFAULT_SERVER_ADDRESS = "http://10.0.2.2:3000";
 const CONNECTION_ERROR_MESSAGE =
-  "Couldn’t connect to this Karakeep server. Check the server address and your internet connection, then try again.";
+  "无法连接到小土壤服务。请确认电脑上的本地服务正在运行，并检查服务地址。";
 
 function getLoginErrorMessage(
   error: { data?: { code?: string } | null; message: string },
@@ -66,6 +67,7 @@ FieldRow.displayName = "FieldRow";
 
 export default function Signin() {
   const { settings, setSettings } = useAppSettings();
+  const { t } = useAppLanguage();
   const router = useRouter();
   const api = useTRPC();
   const [error, setError] = useState<string | undefined>();
@@ -110,9 +112,9 @@ export default function Signin() {
   const serverAddress = settings.address ?? DEFAULT_SERVER_ADDRESS;
 
   const onSignUp = async () => {
-    const signupUrl = `${serverAddress}/signup?redirectUrl=${encodeURIComponent("karakeep://signin")}&skipSessionRedirect=1`;
+    const signupUrl = `${serverAddress}/signup?redirectUrl=${encodeURIComponent("pocketsoil://signin")}&skipSessionRedirect=1`;
 
-    await WebBrowser.openAuthSessionAsync(signupUrl, "karakeep://signin");
+    await WebBrowser.openAuthSessionAsync(signupUrl, "pocketsoil://signin");
   };
 
   const onSignin = () => {
@@ -182,7 +184,7 @@ export default function Signin() {
               <>
                 <RowSeparator />
                 <FieldRow
-                  label="Email"
+                  label={t("email")}
                   placeholder="you@example.com"
                   keyboardType="email-address"
                   autoCapitalize="none"
@@ -198,8 +200,8 @@ export default function Signin() {
                 <RowSeparator />
                 <FieldRow
                   ref={passwordInputRef}
-                  label="Password"
-                  placeholder="Enter your password"
+                  label={t("password")}
+                  placeholder={t("enterPassword")}
                   secureTextEntry
                   autoCapitalize="none"
                   autoComplete="current-password"
@@ -214,8 +216,8 @@ export default function Signin() {
               <>
                 <RowSeparator />
                 <FieldRow
-                  label="API Key"
-                  placeholder="Paste your key"
+                  label={t("apiKey")}
+                  placeholder={t("pasteKey")}
                   secureTextEntry
                   autoCapitalize="none"
                   autoCorrect={false}
@@ -248,7 +250,7 @@ export default function Signin() {
             disabled={isPending}
           >
             {isPending && <ActivityIndicator size="small" color="white" />}
-            <Text>{isPending ? "Signing in…" : "Sign In"}</Text>
+            <Text>{isPending ? t("signingIn") : t("signIn")}</Text>
           </Button>
         </View>
 
@@ -274,7 +276,7 @@ export default function Signin() {
               )}
             >
               <Text className="text-sm text-muted-foreground">
-                Test connection
+                {t("testConnection")}
               </Text>
             </Pressable>
           </View>
@@ -293,8 +295,8 @@ export default function Signin() {
           >
             <Text className="text-sm text-muted-foreground">
               {loginType === LoginType.Password
-                ? "Use an API key instead"
-                : "Use your password instead"}
+                ? t("useApiKey")
+                : t("usePassword")}
             </Text>
           </Pressable>
           <Pressable
@@ -304,9 +306,9 @@ export default function Signin() {
             className="active:opacity-60"
           >
             <Text className="text-sm text-muted-foreground">
-              New to Karakeep?{" "}
+              {t("noAccount")} {" "}
               <Text className="text-sm font-medium text-primary">
-                Create account
+                {t("createAccount")}
               </Text>
             </Text>
           </Pressable>

@@ -2,43 +2,27 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Karakeep",
-    short_name: "Karakeep",
-    description:
-      "The Bookmark Everything app. Hoard links, notes, and images and they will get automatically tagged AI.",
-    background_color: "#ffffff",
-    theme_color: "#ffffff",
+    name: "小土壤 · Pocket Soil",
+    short_name: "小土壤",
+    description: "把散落各处的收藏，变成能被整理、重新发现并真正用起来的私人灵感土壤。",
+    background_color: "#fdfdf9",
+    theme_color: "#fdfdf9",
     start_url: "/",
     scope: "/",
     display: "standalone",
     orientation: "portrait",
     icons: [
       {
-        src: "/icons/logo-16.png",
-        sizes: "16x16",
-        type: "image/png",
-      },
-      {
-        src: "/icons/logo-48.png",
-        sizes: "48x48",
-        type: "image/png",
-      },
-      {
-        src: "/icons/logo-128.png",
-        sizes: "128x128",
-        type: "image/png",
-      },
-      {
-        src: "/icons/logo-192.png",
+        src: "/seedbed/little-soil-mark.png",
         sizes: "192x192",
         type: "image/png",
         purpose: "any",
       },
       {
-        src: "/icons/logo-512.png",
+        src: "/seedbed/little-soil-mark.png",
         sizes: "512x512",
         type: "image/png",
-        purpose: "any",
+        purpose: "maskable",
       },
     ],
     screenshots: [
@@ -47,14 +31,14 @@ export default function manifest(): MetadataRoute.Manifest {
         sizes: "3840x2307",
         type: "image/png",
         form_factor: "wide",
-        label: "Karakeep desktop bookmark library",
+        label: "Pocket Soil desktop inspiration library",
       },
       {
         src: "/screenshots/mobile.png",
         sizes: "692x1498",
         type: "image/png",
         form_factor: "narrow",
-        label: "Karakeep mobile bookmark library",
+        label: "Pocket Soil mobile inspiration library",
       },
     ],
   };
