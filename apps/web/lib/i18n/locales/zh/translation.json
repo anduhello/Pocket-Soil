@@ -109,9 +109,24 @@
     "cancel_note": "取消不会创建收藏或主题。",
     "back": "返回修改",
     "confirm": "确认导入 {{count}} 条",
-    "read_note": "读取失败时仍会保留链接，便于手动补充。"
-    ,"other_import_tools": "其他迁移与导出工具",
-    "other_import_tools_help": "从旧收藏服务或浏览器文件迁移时再展开使用，日常导入无需操作。"
+    "read_note": "读取失败时仍会保留链接，便于手动补充。",
+    "other_import_tools": "其他迁移与导出工具",
+    "other_import_tools_help": "从旧收藏服务或浏览器文件迁移时再展开使用，日常导入无需操作。",
+    "wander_title": "今日漫游",
+    "wander_nav": "今日漫游",
+    "wander_subtitle": "重新发现你收藏过的内容。打开原链接不会把它标记为已使用。",
+    "wander_open_original": "打开原链接",
+    "wander_skip": "先跳过",
+    "wander_like": "幸好又遇见",
+    "wander_not_interested": "不感兴趣",
+    "wander_restart": "再漫游一轮",
+    "wander_reason_never": "{{days}} 天前收藏，还没有漫游到过",
+    "wander_reason_rested": "{{days}} 天前收藏，休息一阵后再次出现",
+    "wander_reason_favourited": "你的收藏最爱之一，{{days}} 天前收藏",
+    "wander_empty_none_title": "还没有可以漫游的收藏",
+    "wander_empty_none_help": "先保存或导入一些收藏，再回来这里重新发现它们。",
+    "wander_empty_resting_title": "收藏都在休息中",
+    "wander_empty_resting_help": "你最近已经漫游过这些收藏。跳过的会在一周后回来，标记不感兴趣的会休息一个月。"
   },
   "common": {
     "url": "URL",

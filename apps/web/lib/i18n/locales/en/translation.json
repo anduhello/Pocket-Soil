@@ -109,9 +109,24 @@
     "cancel_note": "Cancelling will not create bookmarks or themes.",
     "back": "Back to edit",
     "confirm": "Import {{count}} new links",
-    "read_note": "Links are kept even if reading fails, so you can add details manually."
-    ,"other_import_tools": "Other migration and export tools",
-    "other_import_tools_help": "Expand only when moving data from another service or browser file."
+    "read_note": "Links are kept even if reading fails, so you can add details manually.",
+    "other_import_tools": "Other migration and export tools",
+    "other_import_tools_help": "Expand only when moving data from another service or browser file.",
+    "wander_title": "Daily Wander",
+    "wander_nav": "Daily Wander",
+    "wander_subtitle": "Rediscover what you saved. Opening the original link never marks it as used.",
+    "wander_open_original": "Open original",
+    "wander_skip": "Skip for now",
+    "wander_like": "Glad I found this",
+    "wander_not_interested": "Not interested",
+    "wander_restart": "Wander again",
+    "wander_reason_never": "Saved {{days}} days ago and never wandered to yet",
+    "wander_reason_rested": "Saved {{days}} days ago, back after a rest",
+    "wander_reason_favourited": "One of your favourites, saved {{days}} days ago",
+    "wander_empty_none_title": "Nothing to wander through yet",
+    "wander_empty_none_help": "Save or import some bookmarks first, then come back to rediscover them here.",
+    "wander_empty_resting_title": "Everything is resting",
+    "wander_empty_resting_help": "You have wandered through your saved bookmarks recently. Skipped ones return after a week; ones you marked not interested rest for a month."
   },
   "common": {
     "default": "Default",

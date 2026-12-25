@@ -14,7 +14,7 @@ import { toast } from "@/components/ui/sonner";
 import { BOOKMARK_DRAG_MIME } from "@/lib/bookmark-drag";
 import { useTranslation } from "@/lib/i18n/client";
 import { cn } from "@/lib/utils";
-import { MoreHorizontal, Plus, Layers, Folder } from "lucide-react";
+import { MoreHorizontal, Plus, Layers, Folder, Shuffle } from "lucide-react";
 
 import type { ZBookmarkList } from "@karakeep/shared/types/lists";
 import {
@@ -240,6 +240,13 @@ export default function AllLists({
         logo={<Folder size={18} />}
         name={t("seedbed.my_favourites")}
         path={`/dashboard/favourites`}
+        linkClassName="py-0.5 px-1"
+      />
+      <SidebarItem
+        collapseButton={<span className="size-4" />}
+        logo={<Shuffle size={18} />}
+        name={t("seedbed.wander_nav")}
+        path={`/dashboard/wander`}
         linkClassName="py-0.5 px-1"
       />
 

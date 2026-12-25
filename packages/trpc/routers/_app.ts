@@ -6,6 +6,7 @@ import { backupsAppRouter } from "./backups";
 import { billingRouter } from "./billing";
 import { bookmarksAppRouter } from "./bookmarks";
 import { configAppRouter } from "./config";
+import { dailyWanderRouter } from "./dailyWander";
 import { feedsAppRouter } from "./feeds";
 import { highlightsAppRouter } from "./highlights";
 import { importSessionsRouter } from "./importSessions";
@@ -39,6 +40,7 @@ export const appRouter = router({
   publicBookmarks: publicBookmarks,
   subscriptions: subscriptionsRouter,
   config: configAppRouter,
+  dailyWander: dailyWanderRouter,
 });
 // export type definition of API
 export type AppRouter = typeof appRouter;
