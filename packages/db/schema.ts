@@ -649,6 +649,40 @@ export const bookmarksInLists = sqliteTable(
   ],
 );
 
+// Seedbed "今日漫游" (daily wander): one row per skip/feedback action.
+// Opening the original link is intentionally not recorded here, so it never
+// counts as "used". Rows drive the cooldown that keeps recently skipped or
+// negatively-fed-back bookmarks out of the candidate pool.
+export const dailyWanderFeedback = sqliteTable(
+  "dailyWanderFeedback",
+  {
+    id: text("id")
+      .notNull()
+      .primaryKey()
+      .$defaultFn(() => createId()),
+    userId: text("userId")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    bookmarkId: text("bookmarkId")
+      .notNull()
+      .references(() => bookmarks.id, { onDelete: "cascade" }),
+    action: text("action", {
+      enum: ["skipped", "liked", "not_interested"],
+    }).notNull(),
+    createdAt: createdAtField(),
+  },
+  (feedback) => [
+    index("dailyWanderFeedback_userId_createdAt_idx").on(
+      feedback.userId,
+      feedback.createdAt,
+    ),
+    index("dailyWanderFeedback_userId_bookmarkId_idx").on(
+      feedback.userId,
+      feedback.bookmarkId,
+    ),
+  ],
+);
+
 export const listCollaborators = sqliteTable(
   "listCollaborators",
   {

@@ -1,10 +1,5 @@
 # Local development overrides; keep upstream configuration intact.
 volumes:
-  apps-browser-extension-modules:
-  apps-cli-modules:
-  apps-landing-modules:
-  apps-mcp-modules:
-  apps-mobile-modules:
   apps-web-modules:
   apps-workers-modules:
   packages-api-modules:
@@ -32,11 +27,6 @@ services:
       - path: ../.env.seedbed-ai.local
         required: false
     volumes:
-      - apps-browser-extension-modules:/app/apps/browser-extension/node_modules
-      - apps-cli-modules:/app/apps/cli/node_modules
-      - apps-landing-modules:/app/apps/landing/node_modules
-      - apps-mcp-modules:/app/apps/mcp/node_modules
-      - apps-mobile-modules:/app/apps/mobile/node_modules
       - apps-web-modules:/app/apps/web/node_modules
       - apps-workers-modules:/app/apps/workers/node_modules
       - packages-api-modules:/app/packages/api/node_modules
@@ -65,11 +55,6 @@ services:
       - "127.0.0.1:3000:3000"
   workers:
     volumes:
-      - apps-browser-extension-modules:/app/apps/browser-extension/node_modules
-      - apps-cli-modules:/app/apps/cli/node_modules
-      - apps-landing-modules:/app/apps/landing/node_modules
-      - apps-mcp-modules:/app/apps/mcp/node_modules
-      - apps-mobile-modules:/app/apps/mobile/node_modules
       - apps-web-modules:/app/apps/web/node_modules
       - apps-workers-modules:/app/apps/workers/node_modules
       - packages-api-modules:/app/packages/api/node_modules
@@ -98,11 +83,6 @@ services:
     environment:
       CI: "true"
     volumes:
-      - apps-browser-extension-modules:/app/apps/browser-extension/node_modules
-      - apps-cli-modules:/app/apps/cli/node_modules
-      - apps-landing-modules:/app/apps/landing/node_modules
-      - apps-mcp-modules:/app/apps/mcp/node_modules
-      - apps-mobile-modules:/app/apps/mobile/node_modules
       - apps-web-modules:/app/apps/web/node_modules
       - apps-workers-modules:/app/apps/workers/node_modules
       - packages-api-modules:/app/packages/api/node_modules
