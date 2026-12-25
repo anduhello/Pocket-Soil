@@ -77,4 +77,23 @@ describe("CoinBillingService", () => {
     expect(summary.balance).toBe(25);
     expect(summary.transactions[0].kind).toBe("admin_adjustment");
   });
+
+  test<CustomTestContext>("admin adjustment replay with same idempotency key does not double apply", async ({
+    db,
+    apiCallers,
+  }) => {
+    const user = await apiCallers[0].users.whoami();
+    const admin = await apiCallers[1].users.whoami();
+    const billing = new CoinBillingService(db);
+    await billing.adminAdjust(user.id, 5, "内测奖励", admin.id, "admin-grant-replay");
+    const replayed = await billing.adminAdjust(
+      user.id,
+      5,
+      "内测奖励",
+      admin.id,
+      "admin-grant-replay",
+    );
+    expect(replayed.balance).toBe(25);
+    expect((await billing.summary(user.id)).balance).toBe(25);
+  });
 });
