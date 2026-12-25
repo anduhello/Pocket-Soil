@@ -279,6 +279,18 @@ export class CoinBillingService {
   ) {
     return this.db.transaction((tx) => {
       const wallet = ensureWallet(tx, userId);
+      // Idempotent replay: same key returns current wallet without re-applying
+      // (previously the unique constraint surfaced as a raw database error).
+      const existing = tx
+        .select()
+        .from(coinTransactions)
+        .where(eq(coinTransactions.idempotencyKey, idempotencyKey))
+        .get();
+      if (existing) {
+        if (existing.userId !== userId)
+          throw new TRPCError({ code: "FORBIDDEN" });
+        return wallet;
+      }
       if (wallet.balance + amount < 0) {
         throw new TRPCError({
           code: "BAD_REQUEST",
