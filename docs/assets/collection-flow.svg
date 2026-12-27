@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-label="收藏流转：导入、去重、AI 标签、今日漫游">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f7f3e8"/><stop offset="1" stop-color="#eef2e4"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#5f9e5a"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="360" rx="24" fill="url(#bg2)"/>
+  <g font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif">
+    <text x="48" y="52" font-size="22" font-weight="700" fill="#1b3a2a">一条收藏的旅程</text>
+    <text x="48" y="80" font-size="14" fill="#64755f">从散落各平台，到被重新发现——每一步都可预览、可修改、可追溯。</text>
+
+    <!-- connectors -->
+    <g fill="none" stroke="#7fb069" stroke-width="2.5" stroke-dasharray="7 7" marker-end="url(#arr)">
+      <path d="M258 190 H322"><animate attributeName="stroke-dashoffset" from="28" to="0" dur="1.2s" repeatCount="indefinite"/></path>
+      <path d="M528 190 H592"><animate attributeName="stroke-dashoffset" from="28" to="0" dur="1.2s" repeatCount="indefinite"/></path>
+      <path d="M798 190 H862"><animate attributeName="stroke-dashoffset" from="28" to="0" dur="1.2s" repeatCount="indefinite"/></path>
+    </g>
+    <circle r="6" fill="#c67b4e"><animateMotion dur="3.6s" repeatCount="indefinite" path="M258 190 H592"/></circle>
+    <circle r="6" fill="#d9b36c"><animateMotion dur="3.6s" begin="1.2s" repeatCount="indefinite" path="M528 190 H862"/></circle>
+    <circle r="6" fill="#5f9e5a"><animateMotion dur="3.6s" begin="2.4s" repeatCount="indefinite" path="M798 190 H1062"/></circle>
+
+    <!-- step 1 -->
+    <g>
+      <rect x="48" y="118" width="210" height="144" rx="18" fill="#ffffff" stroke="#d8e2cf"/>
+      <circle cx="82" cy="152" r="15" fill="#1b3a2a"/><text x="82" y="158" font-size="14" fill="#f7f3e8" text-anchor="middle" font-weight="700">1</text>
+      <text x="108" y="158" font-size="18" font-weight="700" fill="#1b3a2a">集中导入</text>
+      <text x="70" y="192" font-size="14" fill="#4c5b49">Bilibili 公开收藏夹</text>
+      <text x="70" y="216" font-size="14" fill="#4c5b49">GitHub Stars · 浏览器书签</text>
+      <text x="70" y="240" font-size="14" fill="#4c5b49">单链接 / 批量粘贴</text>
+    </g>
+    <!-- step 2 -->
+    <g>
+      <rect x="330" y="118" width="198" height="144" rx="18" fill="#ffffff" stroke="#d8e2cf"/>
+      <circle cx="364" cy="152" r="15" fill="#5f9e5a"/><text x="364" y="158" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="700">2</text>
+      <text x="390" y="158" font-size="18" font-weight="700" fill="#1b3a2a">预览去重</text>
+      <text x="352" y="192" font-size="14" fill="#4c5b49">导入前逐条勾选</text>
+      <text x="352" y="216" font-size="14" fill="#4c5b49">重复链接识别</text>
+      <text x="352" y="240" font-size="14" fill="#4c5b49">已有收藏不被覆盖</text>
+    </g>
+    <!-- step 3 -->
+    <g>
+      <rect x="600" y="118" width="198" height="144" rx="18" fill="#ffffff" stroke="#d8e2cf"/>
+      <circle cx="634" cy="152" r="15" fill="#c67b4e"/><text x="634" y="158" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="700">3</text>
+      <text x="660" y="158" font-size="18" font-weight="700" fill="#1b3a2a">AI 标签</text>
+      <text x="622" y="192" font-size="14" fill="#4c5b49">按标题与简介推荐 3–5 个</text>
+      <text x="622" y="216" font-size="14" fill="#4c5b49">优先复用个人标签库</text>
+      <text x="622" y="240" font-size="14" fill="#4c5b49">可增删替换 · 失败退款</text>
+    </g>
+    <!-- step 4 -->
+    <g>
+      <rect x="870" y="118" width="282" height="144" rx="18" fill="#1b3a2a"/>
+      <circle cx="904" cy="152" r="15" fill="#d9b36c"/><text x="904" y="158" font-size="14" fill="#1b3a2a" text-anchor="middle" font-weight="700">4</text>
+      <text x="930" y="158" font-size="18" font-weight="700" fill="#f7f3e8">今日漫游</text>
+      <text x="892" y="192" font-size="14" fill="#cfe0c8">从未归档收藏中抽取推荐卡片</text>
+      <text x="892" y="216" font-size="14" fill="#cfe0c8">跳过 / 喜欢 / 不感兴趣，冷却防重复</text>
+      <text x="892" y="240" font-size="14" fill="#cfe0c8">让旧收藏被再次使用</text>
+    </g>
+    <text x="48" y="316" font-size="13" fill="#8a9a84">后台导入任务带进度、失败记录与重试；收藏默认仅本人可见，卡片跳转原网站。</text>
+  </g>
+</svg>
